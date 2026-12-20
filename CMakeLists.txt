@@ -125,6 +125,15 @@ set(GLM_BUILD_LIBRARY OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_TESTS OFF CACHE BOOL "" FORCE)
 set(GLM_BUILD_INSTALL OFF CACHE BOOL "" FORCE)
 
+# Keep the build machine's paths out of the binaries: with MSVC, __FILE__ (asserts, trace messages) is recorded
+# relative to the source folder instead of as a full path such as C:\Users\<name>\..., and the executable records
+# only its .pdb's file name. Set before the submodules so that they get it too.
+if(MSVC)
+    file(TO_NATIVE_PATH "${CMAKE_SOURCE_DIR}" PICASIM_SOURCE_DIR_NATIVE)
+    add_compile_options("$<$<COMPILE_LANGUAGE:C,CXX>:/d1trimfile:${PICASIM_SOURCE_DIR_NATIVE}>")
+    add_link_options("/PDBALTPATH:%_PDB%")
+endif()
+
 # --- Build dependencies from submodules ---
 add_subdirectory(third_party/SDL2)
 add_subdirectory(third_party/openal-soft)
