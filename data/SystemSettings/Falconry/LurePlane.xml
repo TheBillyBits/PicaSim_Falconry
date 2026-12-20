@@ -1,0 +1,20 @@
+<!-- Lure plane: a Cessna tows a bird-shaped lure and the falcon goes for the lure. The menu shows its name and
+description in the game's language (see ChallengeSettings::FALCONRY_LURE_PLANE_ID). -->
+<ChallengeSettings
+  mTitle="Lure Plane"
+  mInfo="Fly a Cessna towing a bird-shaped lure: the falcon goes for the lure."
+  mThumbnail="SystemSettings/Thumbnails/RocrowCessna.jpg"
+  mChallengeMode="4"
+  mChallengeID="103"
+  mWindSpeedOverride="2.0"
+  mTurbulenceOverride="0.2"
+  mSurfaceTurbulenceOverride="0.2"
+  mThermalDensityOverride="0"
+  mAllowAeroplaneSettings="0"
+  mAllowWindStrengthSetting="0"
+  mAllowEnvironmentSettings="0"
+  mAeroplaneSettingsFile="SystemSettings/Aeroplane/RocrowCessna.xml"
+  mEnvironmentSettingsFile="SystemSettings/Hidden/RocrowRunway.xml"
+  mLightingSettingsFile="SystemSettings/Lighting/CloudyDaytime.xml"
+  mDefaultToChaseView="0"
+/>

@@ -1,0 +1,20 @@
+<!-- FalconryRC: a falcon hunts the crow. The menu shows its name and description in the game's language (see
+ChallengeSettings::FALCONRY_RC_ID). -->
+<ChallengeSettings
+  mTitle="FalconryRC"
+  mInfo="A falcon hunts your aeroplane: climb, dive and evade it, then let it catch you over the runway."
+  mThumbnail="SystemSettings/Thumbnails/RocrowCrow.jpg"
+  mChallengeMode="4"
+  mChallengeID="102"
+  mWindSpeedOverride="2.0"
+  mTurbulenceOverride="0.2"
+  mSurfaceTurbulenceOverride="0.2"
+  mThermalDensityOverride="0"
+  mAllowAeroplaneSettings="0"
+  mAllowWindStrengthSetting="0"
+  mAllowEnvironmentSettings="0"
+  mAeroplaneSettingsFile="SystemSettings/Aeroplane/RocrowCrow.xml"
+  mEnvironmentSettingsFile="SystemSettings/Hidden/RocrowRunway.xml"
+  mLightingSettingsFile="SystemSettings/Lighting/CloudyDaytime.xml"
+  mDefaultToChaseView="0"
+/>

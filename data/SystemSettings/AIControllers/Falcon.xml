@@ -1,0 +1,14 @@
+<?xml version="1.0" ?>
+<AIControllers
+ mEnableDebugDraw="0"
+ mIncludeInCameraViews="1"
+ mCreateMaxNumControllers="0"
+ mLaunchDirection="-1"
+ mRandomColourOffset="0"
+ mLaunchSeparationDistance="15"
+ numAIControllers="1"
+ file_0="SystemSettings/Aeroplane/Falcon.xml"
+ includeInCameraViews_0="1"
+ enableDebugDraw_0="1"
+ colourShift_0="0"
+ />

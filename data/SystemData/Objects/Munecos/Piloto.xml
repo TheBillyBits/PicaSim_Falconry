@@ -1,0 +1,10 @@
+<?xml version="1.0" ?>
+<!-- Written by tools/generate_munecos.py - see source/PicaSim/Muneco.h. Metres, X forward, Y left, Z up, origin on the ground between the feet. -->
+<Muneco model="SystemData/Objects/Munecos/Piloto.ac">
+  <Part name="Tronco" hingePoint1X="0" hingePoint1Y="0" hingePoint1Z="0.9" hingePoint2X="0" hingePoint2Y="0" hingePoint2Z="1.9" />
+  <Part name="Cabeza" parent="Tronco" hingePoint1X="0" hingePoint1Y="0" hingePoint1Z="1.5" hingePoint2X="0" hingePoint2Y="0" hingePoint2Z="1.8" />
+  <Part name="BrazoDer" parent="Tronco" hingePoint1X="0" hingePoint1Y="-0.095" hingePoint1Z="1.4" hingePoint2X="0" hingePoint2Y="-0.295" hingePoint2Z="1.4" />
+  <Part name="AntebrazoDer" parent="BrazoDer" hingePoint1X="0.03" hingePoint1Y="-0.115" hingePoint1Z="1.72" hingePoint2X="0.03" hingePoint2Y="-0.315" hingePoint2Z="1.72" />
+  <Part name="ManoDer" parent="AntebrazoDer" hingePoint1X="0.06" hingePoint1Y="-0.115" hingePoint1Z="1.99" hingePoint2X="0.06" hingePoint2Y="-0.315" hingePoint2Z="1.99" />
+  <Point name="Mano" part="ManoDer" x="0.105" y="-0.215" z="2.068" />
+</Muneco>

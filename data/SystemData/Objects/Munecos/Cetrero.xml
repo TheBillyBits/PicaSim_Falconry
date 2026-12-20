@@ -1,0 +1,9 @@
+<?xml version="1.0" ?>
+<!-- Written by tools/generate_munecos.py - see source/PicaSim/Muneco.h. Metres, X forward, Y left, Z up, origin on the ground between the feet. -->
+<Muneco model="SystemData/Objects/Munecos/Cetrero.ac">
+  <Part name="Tronco" hingePoint1X="0" hingePoint1Y="0" hingePoint1Z="0.9" hingePoint2X="0" hingePoint2Y="0" hingePoint2Z="1.9" />
+  <Part name="Cabeza" parent="Tronco" hingePoint1X="0" hingePoint1Y="0" hingePoint1Z="1.5" hingePoint2X="0" hingePoint2Y="0" hingePoint2Z="1.8" />
+  <Part name="BrazoIzq" parent="Tronco" hingePoint1X="0" hingePoint1Y="0.295" hingePoint1Z="1.4" hingePoint2X="0" hingePoint2Y="0.095" hingePoint2Z="1.4" />
+  <Part name="AntebrazoIzq" parent="BrazoIzq" hingePoint1X="0.03" hingePoint1Y="0.325" hingePoint1Z="1.13" hingePoint2X="0.03" hingePoint2Y="0.125" hingePoint2Z="1.13" />
+  <Point name="Puno" part="AntebrazoIzq" x="0.35" y="0.225" z="1.24" />
+</Muneco>

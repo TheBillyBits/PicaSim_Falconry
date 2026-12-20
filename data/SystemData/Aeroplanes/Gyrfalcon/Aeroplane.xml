@@ -1,0 +1,429 @@
+<!--
+Gyrfalcon - the bigger, heavier hunting raptor. The peregrine's airframe (see Falcon/Aeroplane.xml) with the white
+gyrfalcon plumage (Gyrfalcon.ac, see tools/generate_falcon_model.py) and slower wingbeats; it is made heavier and
+less powerful in SystemSettings/Aeroplane/Gyrfalcon.xml, and slower and surer in AIControllerFalcon.
+-->
+
+<Physics>
+  <Dynamics
+    wingSpan="1.5"
+    wingChord="0.3"
+    CMRollFromY="0.25"
+    friction="0.5"
+    frictionScaleX="1"
+    frictionScaleY="2"
+    frictionScaleZ="2"
+    />
+
+  <Aerodynamics>
+    <!-- Positions are in the centre of the chord and height, but at one end of the span (so extents.y may be negative). 
+    Note that X is forward, Y is left and Z is up-->
+
+    <Wing
+      name="FuselageVertical"
+      aerofoil="SystemData/Aerofoils/Symmetric/NACA0009"
+      numSections="1"
+      mass="0.001"
+
+      positionX="-0.32"
+      positionY="0.0"
+      positionZ="-0.06"
+      roll="90"
+      extentsX="0.9"
+      extentsY="0.04"
+      extentsZ="0.01"
+      wingAspectRatio="1.0"
+      render="true"
+
+      washFromEngineName="Engine"
+      washFromEngineFraction="0.3"
+    />
+
+    <Wing
+      name="FuselageHorizontal"
+      aerofoil="SystemData/Aerofoils/Symmetric/NACA0009"
+      numSections="1"
+      mass="0.0"
+
+      positionX="-0.15"
+      positionY="-0.04"
+      positionZ="-0.04"
+      extentsX="0.6"
+      extentsY="0.08"
+      extentsZ="0.01"
+      wingAspectRatio="1.0"
+      render="true"
+
+      washFromEngineName="Engine"
+      washFromEngineFraction="0.05"
+      />
+
+
+    <Wing 
+      name="Left1"
+      aerofoil="SystemData/Aerofoils/SemiSymmetric/ClarkY"
+      numSections="2"
+      mass="0.2"
+
+      positionX="-0.13"
+      positionY="0.0"
+      positionZ="0.0"
+      extentsX="0.27"
+      extentsY="0.34"
+      extentsZ="0.01"
+      roll="3"
+      pitch="-1"
+      wingAspectRatio="8.0"
+      groundEffect="1"
+      
+      CLPerDegree="0.022"
+      CDPerDegree="0.057"
+      CMPerDegree="-0.013"
+      flapFraction="0.27"
+      degreesPerControl="11"
+      
+      washFromEngineName="Engine"
+      washFromEngineFraction="0.1"
+
+      controlPerChannel0="1"
+    />
+
+    <Wing
+      name="Left2"
+      aerofoil="SystemData/Aerofoils/SemiSymmetric/ClarkY"
+      numSections="2"
+      mass="0.15"
+
+      positionX="-0.1"
+      positionY="0.34"
+      positionZ="0.02"
+      extentsX="0.21"
+      extentsY="0.45"
+      extentsZ="0.01"
+      roll="3"
+      pitch="1"
+      wingAspectRatio="8.0"
+      groundEffect="1"
+      
+      CLPerDegree="0.022"
+      CDPerDegree="0.057"
+      CMPerDegree="-0.013"
+      flapFraction="0.27"
+      degreesPerControl="11"
+      
+      washFromEngineName="Engine"
+      washFromEngineFraction="0.0"
+
+      controlPerChannel0="1"
+    />
+
+    <Wing
+      name="Right1"
+      copy="Left1"
+      mirror="1"
+    />
+
+    <Wing
+      name="Right2"
+      copy="Left2"
+      mirror="1"
+      trimControl="-0.04"
+    />
+
+    <Wing
+      name="Tail"
+      aerofoil="SystemData/Aerofoils/Symmetric/NACA0006"
+      numSections="2"
+      mass="0.15"
+
+      positionX="-0.81"
+      positionY="-0.3"
+      positionZ="-0.03"
+      extentsX="0.14"
+      extentsY="0.6"
+      extentsZ="0.01"
+      rotationY="-0.7"
+      wingAspectRatio="6.0"
+      groundEffect="1"
+      
+      washFromWingName1="Left1"
+      washFromWingName2="Right1"
+      washFromWingFraction1="0.5"
+      washFromWingFraction2="0.5"
+
+      CLPerDegree="0.022"
+      CDPerDegree="0.057"
+      CMPerDegree="-0.013"
+      flapFraction="0.25"
+      degreesPerControl="13"
+      
+      washFromEngineName="Engine"
+      washFromEngineFraction="0.4"
+      
+      controlPerChannel1="1"
+      controlPerAbsChannel2="-0.1"
+    />
+
+    <Wing
+      name="Fin"
+      aerofoil="SystemData/Aerofoils/Symmetric/NACA0006"
+      numSections="2"
+      mass="0.05"
+
+      positionX="-0.84"
+      positionY="0.0"
+      positionZ="0.0"
+      rotationX="90.0"
+      extentsX="0.18"
+      extentsY="0.22"
+      extentsZ="0.01"
+      wingAspectRatio="2.0"
+      
+      CLPerDegree="0.022"
+      CDPerDegree="0.057"
+      CMPerDegree="-0.013"
+      flapFraction="0.27"
+      degreesPerControl="18"
+      
+      washFromEngineName="Engine"
+      washFromEngineFraction="0.4"
+
+      controlPerChannel2="-1"
+    />
+
+    <PropellerEngine
+      name="Engine"
+      positionX="0.252645"
+      positionZ="-0.073084"
+      rotationY="4.0"
+      rotationZ="-0.0"
+      
+      numBlades = "2"
+      radius = "0.1143"
+      pitch = "0.15"
+      bladeChord = "0.01"
+      CL0 = "0.5"
+      CLPerDegree = "0.1"
+      CD0="0.1"
+      CDInducedMultiplier="2.0"
+      inertia = "0.0005"
+      maxTorque = "4.0"
+      maxRPM = "13000.0"
+      minRPM = "2000.0"
+      frictionTorque ="0.1"
+
+      controlExp="0.5"
+      controlRate="5"
+      controlPerChannel3="1"
+
+      audioFile="SystemData/Audio/Motor22050Mono.raw"
+      audioSampleRate="22050"
+      audioRadius="0.2"
+      audioMinVolume="0"
+      audioMaxVolume="0"
+      audioMinFreqScale="0.2"
+      audioMaxFreqScale="1.3"
+
+      colourX="0.5"
+      colourY="0.5"
+      colourZ="0.5"
+      colourW="0.0"
+    />
+
+    <Fuselage
+      name="Fuselage"
+      mass="0.8"
+      positionX="-0.2"
+      positionY="0.0"
+      positionZ="-0.07"
+      rotationY="3"
+      extentsX="0.9"
+      extentsY="0.1"
+      extentsZ="0.1"
+
+      CDX="3"
+      CDY="2"
+      CDZ="2"
+      render="true"
+    />
+
+  </Aerodynamics>
+
+  <Geometry>
+    <!-- Additional geometry on top of the wing components etc -->
+
+    <Shape
+      type="box"
+      name="Nose weight"
+      mass="0.75"
+      positionX="0.25"
+      positionY="0.0"
+      positionZ="-0.08"
+      extentsX="0.06"
+      extentsY="0.06"
+      extentsZ="0.06"
+      colourTopX="0"
+      colourTopY="0"
+      colourTopZ="0"
+      colourSidesX="0.5"
+      colourSidesY="0.5"
+      colourSidesZ="0.5"
+      colourBottomX="1.0"
+      colourBottomY="1.0"
+      colourBottomZ="1.0"
+      render="false"
+      collide="false"
+    />
+  </Geometry>
+
+  </Physics>
+
+<Graphics>
+  <!-- Back faces culled: every face of Falcon.ac points outwards, and each feather's upper and under layers (only a
+  millimetre apart, see tools/generate_falcon_model.py) are then each drawn only from their own side, rather than
+  fighting over the same pixels from a distance -->
+  <Model
+    name="Standard"
+    model3DS="SystemData/Aeroplanes/Gyrfalcon/Gyrfalcon.ac" 
+    modelScale="1.0" 
+    cullBackFace="true" 
+    unsetColourR="255" unsetColourG="255" unsetColourB="0"
+    offsetX="0" offsetY="0.0" offsetZ="0.0"/>
+  <!-- Flapping wings. Purely visual: the physics wings stay rigid. Each wing is three linked parts (see
+  tools/generate_falcon_model.py): the arm (Inner) hinged at the shoulder, the hand (Outer) hinged at the wrist
+  (x=+-0.36) and the primaries (Tip) hinged across their bases (x=+-0.46). Each part hangs from the one before
+  (parent), adding its own stroke on top, a little later (a negative flapPhase is a lag), so the wing bends through
+  the stroke like a wave running from the shoulder out to the tip. angleMultiplier is +1 on the left and -1 on the
+  right, so that the fast part of the stroke is the downstroke. During the upstroke the hand and primaries also fold
+  back (flapSweepAmplitude, about the vertical through hingePoint2, at the leading edge), and between bursts of
+  flapping the wings rest in a glide (flapGlideAngle). Flap hinges run along the body axis (AC3D: -z is forward). -->
+  <ControlSurface
+    name="WingLeftInner"
+    source="Left1"
+    angleMultiplier="1"
+    flapFrequency="5.5"
+    flapAmplitude="18"
+    flapPhase="0"
+    flapGlideAngle="4"
+    hingePoint1X="0"
+    hingePoint1Y="0.005"
+    hingePoint1Z="0.35"
+    hingePoint2X="0"
+    hingePoint2Y="0.005"
+    hingePoint2Z="-0.08"
+  />
+  <ControlSurface
+    name="WingLeftOuter"
+    source="Left1"
+    parent="WingLeftInner"
+    angleMultiplier="1"
+    flapFrequency="5.5"
+    flapAmplitude="14"
+    flapPhase="-0.02"
+    flapGlideAngle="2"
+    flapSweepAmplitude="22"
+    hingePoint1X="-0.36"
+    hingePoint1Y="0.01"
+    hingePoint1Z="0.35"
+    hingePoint2X="-0.36"
+    hingePoint2Y="0.01"
+    hingePoint2Z="-0.045"
+  />
+  <ControlSurface
+    name="WingLeftTip"
+    source="Left1"
+    parent="WingLeftOuter"
+    angleMultiplier="1"
+    flapFrequency="5.5"
+    flapAmplitude="9"
+    flapPhase="-0.035"
+    flapGlideAngle="3"
+    flapSweepAmplitude="10"
+    hingePoint1X="-0.46"
+    hingePoint1Y="0.012"
+    hingePoint1Z="0.35"
+    hingePoint2X="-0.46"
+    hingePoint2Y="0.012"
+    hingePoint2Z="-0.016"
+  />
+  <ControlSurface
+    name="WingRightInner"
+    source="Right1"
+    angleMultiplier="-1"
+    flapFrequency="5.5"
+    flapAmplitude="18"
+    flapPhase="0"
+    flapGlideAngle="4"
+    hingePoint1X="0"
+    hingePoint1Y="0.005"
+    hingePoint1Z="0.35"
+    hingePoint2X="0"
+    hingePoint2Y="0.005"
+    hingePoint2Z="-0.08"
+  />
+  <ControlSurface
+    name="WingRightOuter"
+    source="Right1"
+    parent="WingRightInner"
+    angleMultiplier="-1"
+    flapFrequency="5.5"
+    flapAmplitude="14"
+    flapPhase="-0.02"
+    flapGlideAngle="2"
+    flapSweepAmplitude="-22"
+    hingePoint1X="0.36"
+    hingePoint1Y="0.01"
+    hingePoint1Z="0.35"
+    hingePoint2X="0.36"
+    hingePoint2Y="0.01"
+    hingePoint2Z="-0.045"
+  />
+  <ControlSurface
+    name="WingRightTip"
+    source="Right1"
+    parent="WingRightOuter"
+    angleMultiplier="-1"
+    flapFrequency="5.5"
+    flapAmplitude="9"
+    flapPhase="-0.035"
+    flapGlideAngle="3"
+    flapSweepAmplitude="-10"
+    hingePoint1X="0.46"
+    hingePoint1Y="0.012"
+    hingePoint1Z="0.35"
+    hingePoint2X="0.46"
+    hingePoint2Y="0.012"
+    hingePoint2Z="-0.016"
+  />
+  <!-- Legs: tucked up in flight, swung forward and down (100 degrees about the hips) to reach for the prey as the
+  falcon strikes and while it holds on - driven by the falcon's AUX1 channel (see AIControllerFalcon::UpdateLegs).
+  source is unused when channel is set. -->
+  <ControlSurface
+    name="Legs"
+    source="Fuselage"
+    angleMultiplier="1"
+    channel="6"
+    channelAngle="100"
+    hingePoint1X="-0.1"
+    hingePoint1Y="-0.1"
+    hingePoint1Z="0.03"
+    hingePoint2X="0.1"
+    hingePoint2Y="-0.1"
+    hingePoint2Z="0.03"
+  />
+</Graphics>
+
+<Audio>
+  <AirFlow
+    file="SystemData/Audio/Glider22050Mono.raw"
+    sampleRate="22050"
+    mMinSpeedRelAir ="15"
+    mFreqScalePerSpeed=".125"
+    mMinFreqScale=".9"
+    mMaxFreqScale="1.2"
+    mVolScalePerSpeed=".02"
+    mVolPow="2"
+    mMaxVolume=".1"
+  />
+</Audio>
+

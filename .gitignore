@@ -1,0 +1,97 @@
+ReferenceMaterial/
+Screenshots/
+
+# Build directories
+build/
+out/
+dist/
+cmake-build-*/
+
+# User data directories (created at runtime, not committed)
+data/UserData/
+data/UserSettings/
+data/trace.txt
+data/*.png
+data/*.jpg
+
+# Visual Studio
+.vs/
+*.vcxproj.user
+*.suo
+*.ncb
+*.sdf
+*.opensdf
+
+# vcpkg
+vcpkg_installed/
+
+# IDE
+.idea/
+*.swp
+*~
+
+# Compiled files
+*.obj
+*.o
+*.exe
+*.dll
+*.so
+*.dylib
+*.pdb
+imgui.ini
+nul
+CodingStyleQueries.md
+data/VERSIONS.txt
+data/assets_manifest.txt
+
+# Android build artifacts
+android/.gradle/
+android/app/build/
+android/app/.cxx/
+android/build/
+android/local.properties
+*.apk
+*.aab
+android/logcat.txt
+android/keystore.properties
+
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Logs, backups and merge leftovers
+*.log
+*.bak
+*.orig
+*.rej
+*.tmp
+
+# Personal/machine-specific IDE and tool config (may contain local absolute paths)
+.vscode/settings.json
+CMakeUserPresets.json
+.claude/settings.local.json
+
+# Python virtual environments and caches
+venv/
+.venv/
+env/
+ENV/
+__pycache__/
+*.pyc
+
+# Secrets / signing material - never commit these
+.env
+.env.*
+*.pem
+*.p12
+*.mobileprovision
+*.keystore
+*.jks
+*.pfx
+*.key
+*.p8
+*.cer
+google-services.json
+GoogleService-Info.plist
+local.properties
+keystore.properties

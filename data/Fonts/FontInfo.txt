@@ -1,0 +1,11 @@
+FontLarge.ttf: the font is Source Sans Pro Semibold (Adobe, version 1.050) and is unchanged
+
+https://fonts.google.com/specimen/Source+Sans+Pro?selection.family=Source+Sans+Pro
+
+Licenced under the SIL Open Font License, Version 1.1
+
+FontRegular.ttf: the font is Bitstream Vera Sans (Bitstream, Inc., release 1.10)
+
+Licenced under the Bitstream Vera Fonts licence (not the Open Font License)
+
+The full licence texts are inside each font file (its licence description) and in THIRD_PARTY_NOTICES.md.

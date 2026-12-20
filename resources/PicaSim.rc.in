@@ -1,0 +1,36 @@
+// The executable's icon and version information. CMakeLists.txt configures this file into the build folder (as
+// PicaSim.rc), filling in the version from VERSIONS.txt and the icon's path.
+#pragma code_page(65001)
+#include <winver.h>
+
+IDI_ICON1 ICON "@PICASIM_ICON_PATH@"
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION @PICASIM_VER_MAJOR@,@PICASIM_VER_MINOR@,@PICASIM_VER_PATCH@,0
+ PRODUCTVERSION @PICASIM_VER_MAJOR@,@PICASIM_VER_MINOR@,@PICASIM_VER_PATCH@,0
+ FILEFLAGSMASK 0x3fL
+ FILEFLAGS 0x0L
+ FILEOS VOS_NT_WINDOWS32
+ FILETYPE VFT_APP
+ FILESUBTYPE VFT2_UNKNOWN
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "0c0a04b0"
+        BEGIN
+            VALUE "CompanyName", "TheBillyBits"
+            VALUE "FileDescription", "PicaSim Falconry (versión no oficial de PicaSim)"
+            VALUE "FileVersion", "@PICASIM_VERSION@"
+            VALUE "InternalName", "PicaSim"
+            VALUE "OriginalFilename", "PicaSim.exe"
+            VALUE "ProductName", "PicaSim Falconry"
+            VALUE "ProductVersion", "@PICASIM_VERSION@"
+            VALUE "Comments", "Basado en PicaSim, de Danny Chapman. Versión no oficial, sin relación con su autor."
+            VALUE "LegalCopyright", "PicaSim: Danny Chapman. Cambios de PicaSim Falconry: TheBillyBits. PolyForm Noncommercial 1.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x0c0a, 1200
+    END
+END
