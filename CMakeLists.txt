@@ -641,6 +641,7 @@ if(WIN32)
     find_program(ISCC_EXECUTABLE NAMES iscc ISCC
         PATHS "C:/Program Files (x86)/Inno Setup 6"
               "C:/Program Files/Inno Setup 6"
+              "$ENV{LOCALAPPDATA}/Programs/Inno Setup 6"   # per-user install (e.g. winget --scope user)
     )
     if(ISCC_EXECUTABLE)
         add_custom_target(installer

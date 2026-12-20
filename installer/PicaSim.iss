@@ -101,6 +101,10 @@ Name: "{group}\{cm:ProgramOnTheWeb,{#MyAppName}}"; Filename: "{#MyAppURL}"
 Name: "{group}\{cm:UninstallProgram,{#MyAppName}}"; Filename: "{uninstallexe}"
 Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Tasks: desktopicon
 
+[UninstallDelete]
+; Written by the program into its own folder at run time (Dear ImGui's window layout)
+Type: files; Name: "{app}\imgui.ini"
+
 [Run]
 Filename: "{app}\{#MyAppExeName}"; WorkingDir: "{app}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall skipifsilent
 
@@ -133,8 +137,9 @@ begin
     UserDataPath := ExpandConstant('{userappdata}\PicaSimFalconry');
     if DirExists(UserDataPath) then
     begin
-      if MsgBox(CustomMessage('DeleteUserData') + #13#10 + #13#10 +
-                CustomMessage('Location') + ' ' + UserDataPath, mbConfirmation, MB_YESNO) = IDYES then
+      // In a silent uninstall (/SUPPRESSMSGBOXES) the answer is No: the user's data is kept
+      if SuppressibleMsgBox(CustomMessage('DeleteUserData') + #13#10 + #13#10 +
+                CustomMessage('Location') + ' ' + UserDataPath, mbConfirmation, MB_YESNO, IDNO) = IDYES then
       begin
         DelTree(UserDataPath, True, True, True);
       end;

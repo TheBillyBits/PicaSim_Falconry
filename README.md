@@ -116,6 +116,14 @@ setx VCPKG_ROOT C:/vcpkg
 (Si ya lo has clonado sin `--recursive`, ejecuta `git submodule update --init --recursive`. Después de `setx`,
 abre una terminal nueva.)
 
+**La variable `VCPKG_ROOT`** indica a CMake dónde está vcpkg: la preset `windows-x64` carga
+`$VCPKG_ROOT/scripts/buildsystems/vcpkg.cmake`, que instala glad y OpenXR en la carpeta de compilación. Puede apuntar
+a cualquier carpeta donde se haya clonado vcpkg (por ejemplo `C:/vcpkg` o `C:/Users/<usuario>/vcpkg`). Si no está
+definida en la terminal en la que se configura, la configuración falla con
+`Could not find toolchain file: "/scripts/buildsystems/vcpkg.cmake"`; para comprobarla, `echo %VCPKG_ROOT%` (cmd) o
+`echo $env:VCPKG_ROOT` (PowerShell). Solo hace falta al configurar (`cmake --preset windows-x64`) una carpeta de
+compilación nueva.
+
 Compilar:
 
 ```bash
@@ -137,6 +145,10 @@ Crear la carpeta de distribución y el instalador:
 cmake --install build/windows-x64 --config Release   # crea dist/PicaSimFalconry-<versión>/
 cmake --build --preset windows-x64-release --target installer   # requiere Inno Setup 6
 ```
+
+Inno Setup 6 se puede instalar con `winget install JRSoftware.InnoSetup`; CMake lo busca en `Program Files` y en
+`%LOCALAPPDATA%\Programs\Inno Setup 6` (instalación por usuario). Si se instala después de configurar, vuelve a
+ejecutar `cmake --preset windows-x64`.
 
 El instalador queda en `dist/PicaSimFalconry-<versión>-Setup.exe`. La versión se lee de la primera línea de
 `VERSIONS.txt`.
