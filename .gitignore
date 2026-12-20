@@ -91,6 +91,10 @@ __pycache__/
 *.key
 *.p8
 *.cer
+*.crt
+id_rsa*
+id_ed25519*
+credentials.json
 google-services.json
 GoogleService-Info.plist
 local.properties
